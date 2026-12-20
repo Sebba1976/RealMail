@@ -1,13 +1,12 @@
 # Quick static checks for the release pipeline (seconds, no Rust build): workflow syntax,
-# packaging shell/PowerShell scripts, and the Linux desktop/AppStream/Flatpak metadata. A release-note
-# fragment alone doesn't run it (`cargo xtask ci` checks that the fragments join).
+# packaging shell/PowerShell scripts, and the Linux desktop/AppStream/Flatpak metadata.
+# CI calls it before source publication; release-branch pushes and manual runs are also checked.
 name: Packaging lint
 
 on:
+  workflow_call:
   push:
-    branches: [main, release]
-    paths: [".github/workflows/**", "packaging/**", "!packaging/release-notes.d/**", "assets/app-icon/**"]
-  pull_request:
+    branches: [release]
     paths: [".github/workflows/**", "packaging/**", "!packaging/release-notes.d/**", "assets/app-icon/**"]
   workflow_dispatch:
 

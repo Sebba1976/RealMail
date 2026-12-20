@@ -65,7 +65,7 @@ There is no new server, listener, persistent credential or cryptographic impleme
 Fork service ownership (3.3/6.4): update checks name the fork alone, upstream verification keys
 are removed and automatic binary downloads remain disabled until fork keys exist. The fork
 embeds no upstream OAuth registration or report relay. Source prereleases are called directly
-by CI only after its build, test and workflow security checks pass for a push to this repository's
+by CI only after its build, test, workflow security and packaging checks pass for a push to this repository's
 `main`. They use that exact commit, hold no signing keys,
 execute no repository code with a write token, and publish no executable binaries. These
 additions do not lower any control's status or remove any evidence.

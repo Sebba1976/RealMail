@@ -255,13 +255,18 @@ jobs:
           key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
 
   workflow-security:
-    uses: $/.github/workflows/zizmor.yml
+    # Job-level reusable workflows resolve from this commit, before any checkout runs.
+    # Keep the established form compatible with the pinned actionlint 1.7.12.
+    uses: ./.github/workflows/zizmor.yml # zizmor: ignore[self-repository]
+
+  packaging-lint:
+    uses: ./.github/workflows/packaging-lint.yml # zizmor: ignore[self-repository]
 
   # The one check main's protection requires (and the merge queue's): passes when every job that
   # ran passed; a job this run had no need of is skipped, and a skip counts as a pass. A failed or
   # cancelled job, `changes` included, fails it.
   ci-ok:
-    needs: [changes, quick, ci, deny, android, android-app, workflow-security]
+    needs: [changes, quick, ci, deny, android, android-app, workflow-security, packaging-lint]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -277,4 +282,4 @@ jobs:
     permissions:
       contents: write
       actions: write
-    uses: $/.github/workflows/realmail-release.yml
+    uses: ./.github/workflows/realmail-release.yml # zizmor: ignore[self-repository]
