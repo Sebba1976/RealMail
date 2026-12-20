@@ -1,0 +1,1 @@
+- Real Mail: an Exchange ActiveSync 14.1 library preview with bounded WBXML and folder/mail synchronization. This developer preview is not yet available in the account wizard; see [the fork notes](https://github.com/Sebba1976/RealMail/blob/main/docs/realmail.md).

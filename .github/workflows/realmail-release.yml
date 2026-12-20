@@ -1,0 +1,81 @@
+# Every successful main push gets a source prerelease. This workflow holds no signing keys,
+# executes no repository code and publishes no application binaries. Signed installers still
+# use the separately protected Release workflow after Real Mail's keys are configured.
+name: Real Mail source release
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: realmail-source-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'Sebba1976/RealMail' &&
+      github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Publish the verified source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          tag="realmail-step-${RELEASE_SHA:0:12}"
+          # Retrying a successful workflow never makes a second release for the same step.
+          if gh release view "$tag" --json targetCommitish >/dev/null 2>&1; then
+            existing="$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq '.object.sha')"
+            if [ "$existing" != "$RELEASE_SHA" ]; then
+              echo '::error::An existing release tag does not identify the verified commit.'
+              exit 1
+            fi
+            exit 0
+          fi
+          # A pre-existing tag must not select an unverified commit.
+          if gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo '::error::The release tag already exists without a release; inspect it before publishing.'
+            exit 1
+          fi
+          cat > notes.md <<EOF
+          Verified Real Mail source snapshot by Sebastiaan Scholtens.
+
+          Commit: $RELEASE_SHA
+
+          CI passed for this exact commit on main. This is a development source prerelease;
+          it contains GitHub's source archives, with no installer binaries. See docs/realmail.md
+          at this commit for the implemented features and limitations.
+
+          Upstream MailCraft copyright, licences and contributor credits are retained.
+          EOF
+          gh release create "$tag" --target "$RELEASE_SHA" --prerelease \
+            --title "Real Mail step ${RELEASE_SHA:0:12}" --notes-file notes.md
+      - name: Remove any artifacts of this publication run
+        shell: bash
+        run: |
+          set -euo pipefail
+          # This source-only workflow creates none; keep the repository's release cleanup
+          # contract if an artifact step is added later. Never touch the triggering CI run.
+          ids="$(gh api --paginate "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[].id')"
+          while IFS= read -r id; do
+            if [[ "$id" =~ ^[0-9]+$ ]]; then
+              gh api -X DELETE "repos/$GH_REPO/actions/artifacts/$id"
+            fi
+          done <<< "$ids"

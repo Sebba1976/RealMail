@@ -1,0 +1,21 @@
+[alias]
+xtask = "run --package xtask --"
+
+[env]
+# The application (client) id MailCraft presents to Microsoft's sign-in page: the project's own
+# registration (public client with the redirect URI http://localhost). Real Mail must use its
+# own registration, supplied by Sebastiaan Scholtens for this fork. An identifier, not a secret.
+# Override MAILCRAFT_MS_CLIENT_ID in the build environment or account settings for another build.
+MAILCRAFT_MS_CLIENT_ID = "82137259-9963-483c-b1a9-0f4c4ced7d35"
+
+# Issue #232: the project's Google Desktop OAuth client is injected into release builds from the
+# repository secrets of the same names (package.yml); a build from source alone has none.
+# Set both yourself to build with a registration of your own; never use another application's client.
+# Google's desktop client "secret" is not confidential, but never place user tokens here.
+MAILCRAFT_GOOGLE_CLIENT_ID = ""
+MAILCRAFT_GOOGLE_CLIENT_SECRET = ""
+
+# Issue #956: where Help › Report a Problem › Send report sends a report the owner wrote, on their
+# click alone: the project's report relay, which files it in a private repository for the
+# maintainers. A fork that sets it empty offers Open on GitHub alone. An address, not a secret.
+MAILCRAFT_REPORT_URL = ""

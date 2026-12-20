@@ -1,0 +1,13 @@
+[package]
+name = "mailcraft-eas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Real Mail Exchange ActiveSync: bounded WBXML and protocol messages, without I/O"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+proptest = { workspace = true }
