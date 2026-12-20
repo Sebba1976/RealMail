@@ -254,11 +254,14 @@ jobs:
             ~/.gradle/wrapper
           key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
 
+  workflow-security:
+    uses: $/.github/workflows/zizmor.yml
+
   # The one check main's protection requires (and the merge queue's): passes when every job that
   # ran passed; a job this run had no need of is skipped, and a skip counts as a pass. A failed or
   # cancelled job, `changes` included, fails it.
   ci-ok:
-    needs: [changes, quick, ci, deny, android, android-app]
+    needs: [changes, quick, ci, deny, android, android-app, workflow-security]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -267,3 +270,11 @@ jobs:
         run: |
           echo "$RESULTS"
           case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac
+
+  source-release:
+    needs: ci-ok
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'Sebba1976/RealMail'
+    permissions:
+      contents: write
+      actions: write
+    uses: $/.github/workflows/realmail-release.yml

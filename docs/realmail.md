@@ -60,8 +60,9 @@ they do not each register an app.
 
 ## Releases and fork services
 
-Each push to `main` runs the full CI workflow. After it succeeds, Real Mail's source-release
-workflow publishes one development prerelease tied to that exact commit, with a distinct tag
+Each push to `main` runs the full CI workflow, including workflow security analysis. After all
+its checks pass, CI calls Real Mail's source-release workflow to publish one development
+prerelease tied to that exact commit, with a distinct tag
 `realmail-step-<12-character commit>`. Re-running it does not duplicate a release. These source
 snapshots contain no installer binaries. CI failures block publication. The workflow runs no
 repository code with its write token and holds no signing material.

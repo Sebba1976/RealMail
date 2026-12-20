@@ -1,13 +1,10 @@
-# Every successful main push gets a source prerelease. This workflow holds no signing keys,
+# CI calls this only after its checks pass for a main push. This workflow holds no signing keys,
 # executes no repository code and publishes no application binaries. Signed installers still
 # use the separately protected Release workflow after Real Mail's keys are configured.
 name: Real Mail source release
 
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
@@ -20,11 +17,8 @@ jobs:
   publish:
     if: >-
       github.repository == 'Sebba1976/RealMail' &&
-      github.event.workflow_run.path == '.github/workflows/ci.yml' &&
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'push' &&
-      github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.head_repository.full_name == github.repository
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -32,7 +26,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+      RELEASE_SHA: ${{ github.sha }}
     steps:
       - name: Publish the verified source snapshot
         shell: bash
@@ -67,13 +61,13 @@ jobs:
           EOF
           gh release create "$tag" --target "$RELEASE_SHA" --prerelease \
             --title "Real Mail step ${RELEASE_SHA:0:12}" --notes-file notes.md
-      - name: Remove any artifacts of this publication run
+      - name: Remove any source publication artifacts
         shell: bash
         run: |
           set -euo pipefail
-          # This source-only workflow creates none; keep the repository's release cleanup
-          # contract if an artifact step is added later. Never touch the triggering CI run.
-          ids="$(gh api --paginate "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[].id')"
+          # This source-only job creates none. Reserve its own prefix if that changes;
+          # the reusable workflow shares CI's run ID, whose other artifacts must stay.
+          ids="$(gh api --paginate "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.name | startswith("realmail-source-release-")) | .id')"
           while IFS= read -r id; do
             if [[ "$id" =~ ^[0-9]+$ ]]; then
               gh api -X DELETE "repos/$GH_REPO/actions/artifacts/$id"
