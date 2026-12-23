@@ -1069,10 +1069,15 @@ msgstr ""
 "შესახებ"
 
 #. interface, name
-#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
+#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/menubar.rs
 #, fuzzy
 msgid "About MailCraft"
 msgstr "MailCraft-ის შესახებ"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "About Real Mail"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -2140,6 +2145,11 @@ msgstr "ნებისმიერი სხვა საფოსტო სე
 msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If MailCraft can't reach the server, the switch waits until it can."
 msgstr "ჯერ იგზავნება ყველაფერი, რაც სერვერზე გასაგზავნად ელოდება: გასაგზავნებში არსებული ფოსტა და ოფლაინ რეჟიმში დასმული დროშები და გადატანები. თუ MailCraft სერვერს ვერ უკავშირდება, გადასვლა დაელოდება, სანამ შეძლებს."
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Apache License 2.0"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 #, fuzzy
@@ -2619,6 +2629,11 @@ msgid "Asks for mail alone, without the calendar and contacts, which can be conn
 msgstr "ითხოვს მხოლოდ ფოსტას, კალენდრისა და კონტაქტების გარეშე, რომლებიც შეიძლება მოგვიანებით დაუკავშირდეს"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Asset attribution"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reminder_dialog.rs
 #, fuzzy
 msgid "At a date and time"
@@ -3019,6 +3034,11 @@ msgstr "ანგარიშის პარამეტრებზე და�
 #, fuzzy
 msgid "Bar on the Left"
 msgstr "ზოლად მარცხნივ"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Based on MailCraft; upstream and third-party copyright and licences are retained. Real Mail is independent and is not affiliated with or endorsed by the upstream project."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -4808,6 +4828,11 @@ msgstr "საქაღალდეში კოპირება"
 #, fuzzy
 msgid "Copy to folder"
 msgstr "საქაღალდეში კოპირება"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Copyright and third-party notices"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
@@ -10061,6 +10086,11 @@ msgid "Leaving out {count} messages of \"{name}\" that failed to download in {tr
 msgstr "საქაღალდის „{name}“ {count} წერილი, რომლებიც {tries} მცდელობის შემდეგაც ვერ ჩამოიტვირთა, გამოტოვებულია; „გამოტოვებული წერილების ხელახლა ცდა“ მათ კიდევ სცდის"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Legal notices"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Let me set up my account manually"
@@ -10374,15 +10404,8 @@ msgstr "ჯერ დაბალი"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Made by UCS Labs"
-msgstr "შექმნილია UCS Labs-ის მიერ"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Made by its contributors:"
-msgstr "შექმნეს მისმა მონაწილეებმა:"
+msgid "MIT License"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -10578,9 +10601,8 @@ msgstr "ფოსტა, ანგარიშები და შესვლ�
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Mail, calendar, people and tasks, written from scratch in Rust."
-msgstr "ფოსტა, კალენდარი, ადამიანები და დავალებები, ნულიდან დაწერილი Rust-ზე."
+msgid "Mail, calendar, people and tasks, built in Rust."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10961,6 +10983,11 @@ msgstr "MailCraft-მა თქვენი გასაღებების �
 #, fuzzy
 msgid "Mailbox"
 msgstr "საფოსტო ყუთი"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Maintained by Sebastiaan Scholtens"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -15704,6 +15731,11 @@ msgstr "თქვენი ავტომატური პასუხებ�
 msgid "Ready to link"
 msgstr "მზადაა ბმული"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Real Mail"
+msgstr ""
+
 #. name
 #: crates/ui-egui/src/credits.rs
 #, fuzzy
@@ -20385,12 +20417,6 @@ msgstr "GNOME ანგარიშის კავშირი შეიცვ�
 msgid "The GNOME account is unavailable."
 msgstr "GNOME ანგარიში მიუწვდომელია."
 
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."
-msgstr "UCS Labs-ის სახელი და ლოგო UCS Care Group Limited-ის სავაჭრო ნიშნებია; იხილეთ TRADEMARKS.md."
-
 #. what a command says
 #: crates/mobile/src/sync_api.rs
 #, fuzzy
@@ -24334,6 +24360,11 @@ msgstr "სულ ზომა"
 msgid "Tracking"
 msgstr "თვალის დევნება"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Trademarks"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -24779,6 +24810,11 @@ msgstr "განახლებები"
 #, fuzzy
 msgid "Updating {account}"
 msgstr "{account} — განახლება"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Upstream MailCraft contributors:"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -33120,6 +33156,14 @@ msgstr "−Bin"
 #, fuzzy
 msgid "−Lines"
 msgstr "−სტრ."
+
+#, fuzzy
+#~ msgid "Made by its contributors:"
+#~ msgstr "შექმნეს მისმა მონაწილეებმა:"
+
+#, fuzzy
+#~ msgid "Mail, calendar, people and tasks, written from scratch in Rust."
+#~ msgstr "ფოსტა, კალენდარი, ადამიანები და დავალებები, ნულიდან დაწერილი Rust-ზე."
 
 #, fuzzy
 #~ msgid "Add address"

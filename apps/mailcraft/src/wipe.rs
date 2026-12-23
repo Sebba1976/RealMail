@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Removing everything MailCraft keeps on this computer (#177): File › Info › Remove MailCraft's
 //! data from this computer. The window stops writing and forgets the system's credential store
@@ -79,14 +80,18 @@ impl Roots {
         if let Some(settings) = mailcraft_control_key::settings_dir() {
             roots.list.push(Root {
                 path: settings.clone(),
-                name: if cfg!(any(windows, target_os = "macos")) { "MailCraft" } else { "mailcraft" },
+                name: if mailcraft_control_key::TEST_BUILD || cfg!(any(windows, target_os = "macos")) {
+                    mailcraft_control_key::PROFILE_NAME
+                } else {
+                    "mailcraft"
+                },
                 itself: true,
             });
             roots.settings = Some(settings);
         }
         if let Some(attachments) = crate::opened_files::base() {
             if let Some(cache) = attachments.parent() {
-                roots.parents.push(Root { path: cache.to_path_buf(), name: "MailCraft", itself: true });
+                roots.parents.push(Root { path: cache.to_path_buf(), name: mailcraft_control_key::PROFILE_NAME, itself: true });
             }
             roots.list.push(Root { path: attachments, name: "Attachments", itself: true });
         }

@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! The operating system's credential store: Windows Credential Manager, the macOS keychain, and
 //! on Linux and FreeBSD the desktop's Secret Service (GNOME Keyring, KWallet…) over D-Bus.
@@ -55,7 +56,8 @@ mod os {
     /// service is `MailCraft` and account `<key>#0`, and in the Secret Service an item whose
     /// `service` and `username` attributes are the two. (keyring 3, which 0.4 used, filed them
     /// alike; the attributes it added in the Secret Service are not searched on.)
-    pub(super) const SERVICE: &str = "MailCraft";
+    /// Test previews select an isolated service without looking up or importing legacy entries.
+    pub(super) const SERVICE: &str = mailcraft_control_key::PROFILE_NAME;
 
     /// Opens the system's store.
     type Connect = Box<dyn Fn() -> keyring_core::Result<Arc<CredentialStore>> + Send + Sync>;
@@ -270,7 +272,7 @@ mod tests {
     /// mock store, never the system's.
     #[test]
     #[cfg(any(target_os = "windows", target_os = "macos", target_os = "linux", target_os = "freebsd"))]
-    fn entries_keep_the_names_earlier_versions_gave_them() {
+    fn entries_keep_the_fragment_names_in_the_selected_namespace() {
         use std::sync::Arc;
 
         use keyring_core::{CredentialStore, mock};
@@ -279,8 +281,8 @@ mod tests {
             let mock = mock.clone();
             os::OsStore::with(Box::new(move || Ok(mock.clone())))
         };
-        let entry = |user: &str| mock.build("MailCraft", user, None).unwrap();
-        assert_eq!(os::SERVICE, "MailCraft");
+        let entry = |user: &str| mock.build(os::SERVICE, user, None).unwrap();
+        assert_eq!(os::SERVICE, if mailcraft_control_key::TEST_BUILD { "RealMail-Test" } else { "MailCraft" });
 
         // Kept by an earlier version, in two pieces: found and put back together.
         let key = "refresh:old@mailcraft.example";

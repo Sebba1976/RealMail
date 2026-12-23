@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 use super::*;
 use std::path::Path;
@@ -37,6 +38,14 @@ fn bridge_finds_the_key_the_app_wrote() {
 fn settings_dir_is_the_apps_folder() {
     if let Some(d) = settings_dir() {
         let name = d.file_name().and_then(|n| n.to_str()).unwrap_or("");
-        assert!(name == "mailcraft" || name == "MailCraft", "{}", d.display());
+        assert_eq!(name, profile_name(TEST_BUILD, !cfg!(any(windows, target_os = "macos"))));
     }
+}
+
+#[test]
+fn preview_profile_is_distinct_and_default_paths_stay_compatible() {
+    assert_eq!(profile_name(false, false), "MailCraft");
+    assert_eq!(profile_name(false, true), "mailcraft");
+    assert_eq!(profile_name(true, false), "RealMail-Test");
+    assert_eq!(profile_name(true, true), "RealMail-Test");
 }

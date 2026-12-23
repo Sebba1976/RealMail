@@ -1,0 +1,2 @@
+- Real Mail removes upstream trademark artwork from About and provides an offline legal-notices tab with the original copyright, licence and asset notices.
+- The explicitly authorised Windows test preview isolates its settings and OS credentials from legacy MailCraft profiles. ActiveSync account setup remains unavailable in the interface.

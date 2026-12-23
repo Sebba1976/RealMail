@@ -59,7 +59,7 @@ fn hebrew_dialogs_and_pages_draw_inside_the_window() {
 }
 
 /// Every other screen the layout touches: how to bring it up on a window that has the sample mailbox in front.
-const MORE: [(&str, fn(&mut Window)); 16] = [
+const MORE: [(&str, fn(&mut Window)); 17] = [
     ("advanced-search", |h| drop(h.state_mut().execute("ui.advancedSearch", json!({})))),
     ("find", |h| compose_dialog(h, "find")),
     ("replace", |h| compose_dialog(h, "replace")),
@@ -83,6 +83,7 @@ const MORE: [(&str, fn(&mut Window)); 16] = [
     }),
     ("contributors", |h| drop(h.state_mut().run("ui.dialog", json!({"name": "contributors"})))),
     ("testers", |h| drop(h.state_mut().run("ui.dialog", json!({"name": "testers"})))),
+    ("legal", |h| drop(h.state_mut().run("ui.dialog", json!({"name": "legal"})))),
     ("update-question", |h| h.state_mut().updates.asking = true),
     ("settings-notice", |h| h.state_mut().settings_unread = Some(crate::SettingsUnread::SetAside("ui.json.old".into()))),
     ("settings-notice-left", |h| h.state_mut().settings_unread = Some(crate::SettingsUnread::LeftInPlace)),

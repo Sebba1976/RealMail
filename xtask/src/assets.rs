@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! `cargo xtask assets`: every non-code asset must be attributed in `ATTRIBUTION.md`.
 //!
@@ -24,18 +25,17 @@ pub fn is_asset(path: &str) -> bool {
     ASSET_DIRS.iter().any(|d| path.starts_with(d)) || ASSET_EXT.contains(&ext.as_str())
 }
 
-/// Paths that need an ATTRIBUTION.md entry but lack one.
+/// Unattributed assets and excluded upstream trademark paths, which cannot be shipped.
 pub fn missing(files: &[String], assets_md: &str) -> Vec<String> {
     files.iter().filter(|f| is_asset(f) && !attributed(f, assets_md)).cloned().collect()
 }
 
-/// Brand files are not under the project licence: their row must say so by pointing at TRADEMARKS.md.
+/// The fork does not redistribute upstream trademark art, even with an attribution row.
 const TRADEMARKS_DIR: &str = "assets/trademarks/";
 
 fn attributed(file: &str, assets_md: &str) -> bool {
     let key = format!("`{file}`");
-    let mut rows = assets_md.lines().filter(|l| l.contains(&key));
-    if file.starts_with(TRADEMARKS_DIR) { rows.any(|l| l.contains("TRADEMARKS.md")) } else { rows.next().is_some() }
+    !file.starts_with(TRADEMARKS_DIR) && assets_md.lines().any(|l| l.contains(&key))
 }
 
 /// The copyright lines the dictionary notice has to keep, wherever it is copied.
@@ -142,7 +142,7 @@ pub fn run(root: &Path) -> Result<(), String> {
     let notice = dictionary_notice_problem(root, &md);
     let mut problems = Vec::new();
     if !miss.is_empty() {
-        problems.push(format!("{} asset file(s) lack an ATTRIBUTION.md entry (author, source, licence):\n  {}", miss.len(), miss.join("\n  ")));
+        problems.push(format!("{} asset file(s) need attribution or removal: add author, source and licence in ATTRIBUTION.md for allowed assets; remove excluded assets/trademarks/ files (see TRADEMARKS.md):\n  {}", miss.len(), miss.join("\n  ")));
     }
     if let Err(error) = notice {
         problems.push(error);

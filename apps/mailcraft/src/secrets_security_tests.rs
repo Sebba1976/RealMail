@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! The OS credential-store backend must wipe fragmented, interrupted refresh writes without
 //! touching another account and without echoing credential material in errors. Fake store only.
@@ -73,4 +74,26 @@ fn credential_backend_error_must_never_echo_a_private_token() {
     let error = error.to_string();
     assert!(!error.contains(&secret));
     assert!(error.contains("credential store"));
+}
+
+/// A preview can create and clear its own credentials without reading or deleting the legacy ones.
+#[test]
+fn preview_never_reads_or_deletes_legacy_credentials() {
+    if !mailcraft_control_key::TEST_BUILD {
+        return;
+    }
+    let (store, mock) = backend();
+    assert_eq!(os::SERVICE, "RealMail-Test");
+    let key = "refresh:synthetic@example.org";
+    let legacy_count = mock.build("MailCraft", &format!("{key}#n"), None).unwrap();
+    let legacy_part = mock.build("MailCraft", &format!("{key}#0"), None).unwrap();
+    legacy_count.set_password("1").unwrap();
+    legacy_part.set_password("synthetic-legacy-token").unwrap();
+    assert!(store.get(key).is_none());
+    store.set(key, "synthetic-preview-token").unwrap();
+    assert_eq!(store.get(key).as_deref(), Some("synthetic-preview-token"));
+    store.delete(key);
+    assert!(store.get(key).is_none());
+    assert_eq!(legacy_count.get_password().unwrap(), "1");
+    assert_eq!(legacy_part.get_password().unwrap(), "synthetic-legacy-token");
 }

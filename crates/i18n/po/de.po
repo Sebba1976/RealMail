@@ -1013,10 +1013,15 @@ msgstr ""
 "MailCraft"
 
 #. interface, name
-#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
+#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/menubar.rs
 #, fuzzy
 msgid "About MailCraft"
 msgstr "Über MailCraft"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "About Real Mail"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -2049,6 +2054,11 @@ msgstr "Anderer Mailserver"
 msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If MailCraft can't reach the server, the switch waits until it can."
 msgstr "Alles, was noch an den Server gehen soll, geht zuerst: E-Mails im Postausgang sowie Kennzeichnungen und Verschiebungen, die Sie offline vorgenommen haben. Erreicht MailCraft den Server nicht, wartet der Wechsel, bis es so weit ist."
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Apache License 2.0"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 #, fuzzy
@@ -2514,6 +2524,11 @@ msgid "Asks for mail alone, without the calendar and contacts, which can be conn
 msgstr "Fragt nur nach E-Mail, ohne Kalender und Kontakte, die später verbunden werden können"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Asset attribution"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reminder_dialog.rs
 #, fuzzy
 msgid "At a date and time"
@@ -2877,6 +2892,11 @@ msgstr "Zurück zu den Kontoeinstellungen"
 #, fuzzy
 msgid "Bar on the Left"
 msgstr "Leiste am linken Rand"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Based on MailCraft; upstream and third-party copyright and licences are retained. Real Mail is independent and is not affiliated with or endorsed by the upstream project."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -4598,6 +4618,11 @@ msgstr "In Ordner kopieren"
 #, fuzzy
 msgid "Copy to folder"
 msgstr "In Ordner kopieren"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Copyright and third-party notices"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
@@ -9545,6 +9570,11 @@ msgid "Leaving out {count} messages of \"{name}\" that failed to download in {tr
 msgstr "{count} Nachrichten aus „{name}“ werden ausgelassen, weil der Download in {tries} Durchläufen fehlschlug; „Übersprungene Nachrichten erneut versuchen“ holt sie wieder"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Legal notices"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Let me set up my account manually"
@@ -9837,15 +9867,8 @@ msgstr "Niedrig oben"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Made by UCS Labs"
-msgstr "Entwickelt von UCS Labs"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Made by its contributors:"
-msgstr "Erstellt von seinen Mitwirkenden:"
+msgid "MIT License"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -10034,9 +10057,8 @@ msgstr "E-Mails, Konten und Anmeldungen auf diesem Telefon"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Mail, calendar, people and tasks, written from scratch in Rust."
-msgstr "E-Mail, Kalender, Kontakte und Aufgaben, von Grund auf in Rust geschrieben."
+msgid "Mail, calendar, people and tasks, built in Rust."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10387,6 +10409,11 @@ msgstr "Die Suche von MailCraft nach Ihren Schlüsseln wurde ohne Ergebnis abgeb
 #, fuzzy
 msgid "Mailbox"
 msgstr "Postfach"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Maintained by Sebastiaan Scholtens"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -14878,6 +14905,11 @@ msgstr "Ihre automatischen Antworten werden vom Server abgerufen…"
 msgid "Ready to link"
 msgstr "Bereit zum Verlinken"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Real Mail"
+msgstr ""
+
 #. name
 #: crates/ui-egui/src/credits.rs
 #, fuzzy
@@ -19353,12 +19385,6 @@ msgstr "Die GNOME-Kontoverbindung hat sich geändert. Entfernen Sie es aus MailC
 msgid "The GNOME account is unavailable."
 msgstr "Das GNOME-Konto ist nicht verfügbar."
 
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."
-msgstr "Der Name und das Logo von UCS Labs sind Marken der UCS Care Group Limited; siehe TRADEMARKS.md."
-
 #. what a command says
 #: crates/mobile/src/sync_api.rs
 msgid "The account can't be signed in now."
@@ -23113,6 +23139,11 @@ msgstr "Gesamtgröße"
 msgid "Tracking"
 msgstr "Nachverfolgung"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Trademarks"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 msgid "Translate"
@@ -23544,6 +23575,11 @@ msgstr "Updates"
 #, fuzzy
 msgid "Updating {account}"
 msgstr "{account} wird aktualisiert"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Upstream MailCraft contributors:"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -31534,6 +31570,14 @@ msgstr "−Bin"
 #, fuzzy
 msgid "−Lines"
 msgstr "−Zeilen"
+
+#, fuzzy
+#~ msgid "Made by its contributors:"
+#~ msgstr "Erstellt von seinen Mitwirkenden:"
+
+#, fuzzy
+#~ msgid "Mail, calendar, people and tasks, written from scratch in Rust."
+#~ msgstr "E-Mail, Kalender, Kontakte und Aufgaben, von Grund auf in Rust geschrieben."
 
 #~ msgid "During development, Google may restrict sign-in to approved test users. In testing mode, Google refresh tokens may expire after seven days."
 #~ msgstr "Während der Entwicklung kann Google die Anmeldung auf zugelassene Testnutzer beschränken. Im Testmodus können Google-Refresh-Tokens nach sieben Tagen ablaufen."

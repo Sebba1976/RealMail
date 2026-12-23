@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Dialogs: command search, folder names, Go to Date, the password prompt, confirmations, About,
 //! and the window that hosts the forms (`forms`: appointment, contact, task, account, categories,
@@ -211,7 +212,7 @@ pub enum Dialog {
     Symbol(crate::symbol::Symbol),
 }
 
-/// The tabs of About: the program, the people who made it, and the people who test it
+/// The tabs of About: the program, its contributors and testers, and the retained legal notices
 /// ([`crate::credits`]).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AboutTab {
@@ -219,25 +220,29 @@ pub enum AboutTab {
     About,
     Contributors,
     Testers,
+    Legal,
 }
 
-/// The UCS Labs monogram for About (white on a dark theme, dark on a light one), made once per
-/// theme and kept in the context. `None` when the picture can't be read (About then shows the text only).
-fn labs_mark(ctx: &egui::Context, dark: bool) -> Option<egui::TextureHandle> {
-    // Trademark files (`assets/trademarks/`, `TRADEMARKS.md`): not under the project licence.
-    const DARK_INK: &[u8] = include_bytes!("../../../assets/trademarks/ucs-labs-monogram-128.png");
-    const WHITE_INK: &[u8] = include_bytes!("../../../assets/trademarks/ucs-labs-monogram-white-128.png");
-    let id = egui::Id::unique(if dark { "mailcraft-labs-mark-white" } else { "mailcraft-labs-mark-dark" });
-    if let Some(texture) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
-        return Some(texture);
-    }
-    let png = if dark { WHITE_INK } else { DARK_INK };
-    let rgba = image::load_from_memory_with_format(png, image::ImageFormat::Png).ok()?.into_rgba8();
-    let size = [usize::try_from(rgba.width()).ok()?, usize::try_from(rgba.height()).ok()?];
-    let texture =
-        ctx.load_texture("mailcraft-labs-mark", egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw()), egui::TextureOptions::LINEAR);
-    ctx.data_mut(|d| d.insert_temp(id, texture.clone()));
-    Some(texture)
+/// Keep the original rights and third-party notices readable offline, apart from the fork's
+/// current maintainer. Scrolling bounds the window; the text is compiled from the legal files.
+fn legal_notices(ui: &mut Ui) {
+    // Leave room for the title, tabs, Close button and the shared dialog's vertical offset.
+    let height = (ui.ctx().content_rect().height() - 240.0).clamp(40.0, 440.0);
+    egui::ScrollArea::vertical().id_salt("realmail-legal-notices").max_height(height).show(ui, |ui| {
+        ui.label(tl!("Based on MailCraft; upstream and third-party copyright and licences are retained. Real Mail is independent and is not affiliated with or endorsed by the upstream project."));
+        crate::backstage::contributors(ui);
+        for (title, text) in [
+            (tl_later!("Copyright and third-party notices"), include_str!("../../../NOTICE")),
+            (tl_later!("MIT License"), include_str!("../../../LICENSE-MIT")),
+            (tl_later!("Apache License 2.0"), include_str!("../../../LICENSE-APACHE")),
+            (tl_later!("Asset attribution"), include_str!("../../../ATTRIBUTION.md")),
+            (tl_later!("Trademarks"), include_str!("../../../TRADEMARKS.md")),
+        ] {
+            ui.collapsing(tl!(title), |ui| {
+                ui.add(egui::Label::new(text).wrap().selectable(true));
+            });
+        }
+    });
 }
 
 /// What a [`Dialog::Confirm`] asks.
@@ -368,6 +373,7 @@ impl Dialog {
             Dialog::About(AboutTab::About) => "about",
             Dialog::About(AboutTab::Contributors) => "contributors",
             Dialog::About(AboutTab::Testers) => "testers",
+            Dialog::About(AboutTab::Legal) => "legal",
             Dialog::GraphSwitch { .. } => "graphSwitch",
             Dialog::Form(f) => f.name(),
             Dialog::ReportProblem(_) => "reportProblem",
@@ -515,9 +521,11 @@ impl Dialog {
             "about" => match params.get("tab").and_then(Value::as_str) {
                 Some("contributors") => Dialog::About(AboutTab::Contributors),
                 Some("testers") => Dialog::About(AboutTab::Testers),
+                Some("legal") => Dialog::About(AboutTab::Legal),
                 _ => Dialog::About(AboutTab::About),
             },
             "contributors" => Dialog::About(AboutTab::Contributors),
+            "legal" => Dialog::About(AboutTab::Legal),
             // (Never over a report being written or on its way.)
             "reportProblem" if matches!(&app.dialog, Some(Dialog::ReportProblem(d)) if d.busy()) => return None,
             "reportProblem" => Dialog::ReportProblem(Box::new(crate::report_problem::Draft::new(app, params))),
@@ -3289,13 +3297,15 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 AboutTab::About => 420.0,
                 AboutTab::Contributors => 720.0,
                 AboutTab::Testers => 520.0,
+                AboutTab::Legal => 720.0,
             };
-            let open = window(ctx, tl!("About MailCraft"), width, |ui| {
+            let open = window(ctx, tl!("About Real Mail"), width, |ui| {
                 ui.horizontal(|ui| {
                     for (which, label) in [
                         (AboutTab::About, tl_later!("About")),
                         (AboutTab::Contributors, tl_later!("Contributors")),
                         (AboutTab::Testers, tl_later!("Testers")),
+                        (AboutTab::Legal, tl_later!("Legal notices")),
                     ] {
                         if ui.selectable_label(*tab == which, tl!(label)).clicked() {
                             *tab = which;
@@ -3304,7 +3314,9 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 });
                 ui.separator();
                 if *tab != AboutTab::About {
-                    if *tab == AboutTab::Testers {
+                    if *tab == AboutTab::Legal {
+                        legal_notices(ui);
+                    } else if *tab == AboutTab::Testers {
                         crate::credits::testers_ui(ui, &t);
                     } else {
                         crate::credits::contributors_ui(ui, &t);
@@ -3317,20 +3329,13 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                     });
                     return;
                 }
-                ui.label(egui::RichText::new("MailCraft").font(semibold(20.0)).color(t.accent_text));
+                ui.label(egui::RichText::new(tl!("Real Mail")).font(semibold(20.0)).color(t.accent_text));
+                ui.label(tl!("Maintained by Sebastiaan Scholtens"));
                 ui.label(
                     egui::RichText::new(crate::i18n::fmt(tl!("Version {version}"), &[("version", env!("CARGO_PKG_VERSION"))])).color(t.text_dim),
                 );
-                ui.label(tl!("Mail, calendar, people and tasks, written from scratch in Rust."));
-                ui.horizontal(|ui| {
-                    if let Some(mark) = labs_mark(ui.ctx(), t.dark) {
-                        ui.add(egui::Image::new(&mark).fit_to_exact_size(vec2(22.0, 22.0)));
-                    }
-                    ui.label(egui::RichText::new(tl!("Made by UCS Labs")).color(t.text_dim));
-                });
-                crate::backstage::contributors(ui);
+                ui.label(tl!("Mail, calendar, people and tasks, built in Rust."));
                 ui.label(tl!("Open source under the MIT License or the Apache License 2.0, at your option. The interface fonts are Inter, Source Sans 3 and JetBrains Mono (SIL Open Font License). Every icon is drawn in code."));
-                ui.label(tl!("The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."));
                 let parity = mailcraft_engine::catalog::parity(&app.session.registry);
                 ui.label(
                     egui::RichText::new(crate::i18n::fmt(

@@ -123,6 +123,5 @@ crates/vcard/src/write.rs
 xtask/src/i18n.rs
 xtask/src/ico.rs
 xtask/src/release_key.rs
-xtask/src/spdx.rs
 xtask/src/stats.rs
 xtask/src/version.rs

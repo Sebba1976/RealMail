@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! MailCraft desktop app.
 //!
@@ -817,7 +818,7 @@ fn run_window(options: eframe::NativeOptions, creator: eframe::AppCreator<'_>, c
             seen.store(true, std::sync::atomic::Ordering::Relaxed);
             creator(cc)
         });
-        let mut app = WithTokens(eframe::create_native("MailCraft", options, creator, &event_loop));
+        let mut app = WithTokens(eframe::create_native(APP_TITLE, options, creator, &event_loop));
         event_loop.run_app(&mut app)?;
         if started.load(std::sync::atomic::Ordering::Relaxed) {
             Ok(())
@@ -828,7 +829,7 @@ fn run_window(options: eframe::NativeOptions, creator: eframe::AppCreator<'_>, c
     #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
     {
         let _ = close_to_tray;
-        eframe::run_native("MailCraft", options, creator)
+        eframe::run_native(APP_TITLE, options, creator)
     }
 }
 
@@ -1723,7 +1724,8 @@ fn update_download(
 }
 
 /// The application id of every window (by which Wayland desktops find the icon).
-const APP_ID: &str = "io.github.billsecond.mailcraft";
+const APP_ID: &str = if mailcraft_control_key::TEST_BUILD { "io.github.sebba1976.realmail.test" } else { "io.github.billsecond.mailcraft" };
+const APP_TITLE: &str = if mailcraft_control_key::TEST_BUILD { "Real Mail Test Preview" } else { "MailCraft" };
 
 /// Window, Dock and taskbar icon.
 fn app_icon() -> Option<egui::IconData> {
@@ -1933,7 +1935,7 @@ fn main() -> eframe::Result {
     }
     let mut options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("MailCraft")
+            .with_title(APP_TITLE)
             .with_app_id(APP_ID)
             .with_inner_size([1440.0, 920.0])
             .with_min_inner_size([760.0, 480.0])

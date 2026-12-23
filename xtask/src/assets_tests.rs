@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 use super::*;
 
@@ -12,9 +13,9 @@ fn detects_unattributed_assets() {
 }
 
 #[test]
-fn trademark_files_need_a_row_pointing_at_trademarks_md() {
+fn upstream_trademark_files_are_rejected_even_with_attribution() {
     let files = vec!["assets/trademarks/a.svg".to_string(), "assets/trademarks/b.png".into(), "assets/trademarks/c.png".into()];
     let md =
         "| `assets/trademarks/a.svg` | UCS | own | trademark, see TRADEMARKS.md |\n| `assets/trademarks/b.png` | UCS | own | MIT OR Apache-2.0 |";
-    assert_eq!(missing(&files, md), vec!["assets/trademarks/b.png".to_string(), "assets/trademarks/c.png".into()]);
+    assert_eq!(missing(&files, md), files);
 }

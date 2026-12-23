@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Backstage (File): accounts and the mailbox, opening and exporting, options, About.
 
@@ -1457,7 +1458,7 @@ pub(crate) const CONTRIBUTORS_LINK: &str = "https://github.com/UCSLabs/mailcraft
 pub(crate) fn contributors(ui: &mut Ui) {
     crate::rtl::line_wrapped(ui, |ui| {
         ui.spacing_mut().item_spacing.x = 6.0;
-        ui.label(tl!("Made by its contributors:"));
+        ui.label(tl!("Upstream MailCraft contributors:"));
         ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
         let shown = CONTRIBUTORS_LINK.trim_start_matches("https://");
         if ui.link(shown).on_hover_text(CONTRIBUTORS_LINK).clicked() {

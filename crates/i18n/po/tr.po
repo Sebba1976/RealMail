@@ -1071,10 +1071,15 @@ msgstr ""
 "Hakkında"
 
 #. interface, name
-#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
+#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/menubar.rs
 #, fuzzy
 msgid "About MailCraft"
 msgstr "MailCraft Hakkında"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "About Real Mail"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -2142,6 +2147,11 @@ msgstr "Diğer herhangi bir posta sunucusu"
 msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If MailCraft can't reach the server, the switch waits until it can."
 msgstr "Sunucuya gitmeyi bekleyen her şey önce gönderilir: Giden Kutusu'ndaki e-postalar ve çevrimdışıyken yapılan işaretlemeler ile taşımalar. MailCraft sunucuya ulaşamazsa geçiş, ulaşana kadar bekler."
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Apache License 2.0"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 #, fuzzy
@@ -2621,6 +2631,11 @@ msgid "Asks for mail alone, without the calendar and contacts, which can be conn
 msgstr "Yalnızca postayı ister; takvim ve kişiler daha sonra bağlanabilir"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Asset attribution"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reminder_dialog.rs
 #, fuzzy
 msgid "At a date and time"
@@ -3021,6 +3036,11 @@ msgstr "Hesap ayarlarına dön"
 #, fuzzy
 msgid "Bar on the Left"
 msgstr "Soldaki Çubuk"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Based on MailCraft; upstream and third-party copyright and licences are retained. Real Mail is independent and is not affiliated with or endorsed by the upstream project."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -4811,6 +4831,11 @@ msgstr "Klasöre Kopyala"
 #, fuzzy
 msgid "Copy to folder"
 msgstr "Klasöre kopyala"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Copyright and third-party notices"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
@@ -10064,6 +10089,11 @@ msgid "Leaving out {count} messages of \"{name}\" that failed to download in {tr
 msgstr "\"{name}\" için {tries} denemede indirilemeyen {count} ileti dışarıda bırakılıyor; Atlanan İletileri Yeniden Dene bunları tekrar dener"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Legal notices"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Let me set up my account manually"
@@ -10377,15 +10407,8 @@ msgstr "Düşük en üstte"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Made by UCS Labs"
-msgstr "UCS Labs tarafından yapılmıştır"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Made by its contributors:"
-msgstr "Katkıda bulunanları tarafından yapıldı:"
+msgid "MIT License"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -10581,9 +10604,8 @@ msgstr "Bu telefondaki postalar, hesaplar ve oturum açma işlemleri"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Mail, calendar, people and tasks, written from scratch in Rust."
-msgstr "Rust ile sıfırdan yazılmış posta, takvim, kişiler ve görevler."
+msgid "Mail, calendar, people and tasks, built in Rust."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10964,6 +10986,11 @@ msgstr "MailCraft'ın anahtarlarınız için yaptığı arama yanıt alınmadan 
 #, fuzzy
 msgid "Mailbox"
 msgstr "Posta Kutusu"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Maintained by Sebastiaan Scholtens"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -15707,6 +15734,11 @@ msgstr "Otomatik yanıtlarınız sunucudan okunuyor…"
 msgid "Ready to link"
 msgstr "Bağlanmaya hazır"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Real Mail"
+msgstr ""
+
 #. name
 #: crates/ui-egui/src/credits.rs
 #, fuzzy
@@ -20389,12 +20421,6 @@ msgstr "GNOME hesap bağlantısı değişti. Farklı sunuculardan gelen postalar
 msgid "The GNOME account is unavailable."
 msgstr "GNOME hesabı kullanılamıyor."
 
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."
-msgstr "UCS Labs adı ve logosu UCS Care Group Limited şirketinin ticari markalarıdır; bkz. TRADEMARKS.md."
-
 #. what a command says
 #: crates/mobile/src/sync_api.rs
 #, fuzzy
@@ -24339,6 +24365,11 @@ msgstr "Toplam boyut"
 msgid "Tracking"
 msgstr "İzleme"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Trademarks"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -24783,6 +24814,11 @@ msgstr "Güncellemeler"
 #, fuzzy
 msgid "Updating {account}"
 msgstr "{account} güncelleniyor"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Upstream MailCraft contributors:"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -33120,6 +33156,14 @@ msgstr "−İkili"
 #, fuzzy
 msgid "−Lines"
 msgstr "−Satır"
+
+#, fuzzy
+#~ msgid "Made by its contributors:"
+#~ msgstr "Katkıda bulunanları tarafından yapıldı:"
+
+#, fuzzy
+#~ msgid "Mail, calendar, people and tasks, written from scratch in Rust."
+#~ msgstr "Rust ile sıfırdan yazılmış posta, takvim, kişiler ve görevler."
 
 #, fuzzy
 #~ msgid "Add address"

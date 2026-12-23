@@ -1,6 +1,8 @@
 # CI calls this only after its checks pass for a main push. This workflow holds no signing keys,
 # executes no repository code and publishes no application binaries. Signed installers still
 # use the separately protected Release workflow after Real Mail's keys are configured.
+# Fail closed while staged debranding is incomplete. Enable this repository variable only
+# after the final source and artifact audits and all applicable release checks pass.
 name: Real Mail source release
 
 on:
@@ -18,7 +20,8 @@ jobs:
     if: >-
       github.repository == 'Sebba1976/RealMail' &&
       github.event_name == 'push' &&
-      github.ref == 'refs/heads/main'
+      github.ref == 'refs/heads/main' &&
+      vars.REALMAIL_DEBRANDING_VERIFIED == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: write

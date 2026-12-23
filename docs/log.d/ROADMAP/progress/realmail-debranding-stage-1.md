@@ -1,0 +1,1 @@
+| 2026-12-22 | RM-D1: Real Mail records its baseline debranding audit, removes upstream trademark artwork and adds offline legal notices while preserving original rights and data compatibility; application publishing remains held for the remaining cleanup and release checks. |

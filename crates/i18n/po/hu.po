@@ -1072,10 +1072,15 @@ msgstr ""
 "névjegye"
 
 #. interface, name
-#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
+#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/menubar.rs
 #, fuzzy
 msgid "About MailCraft"
 msgstr "A MailCraft névjegye"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "About Real Mail"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -2141,6 +2146,11 @@ msgstr "Más levelezési kiszolgáló"
 msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If MailCraft can't reach the server, the switch waits until it can."
 msgstr "Bármi, ami még vár a szerverre, az az első: a postafiókban, a zászlók és a mozdulatok, amíg offline. Ha MailCraft nem éri el a szervert, a kapcsoló vár, amíg nem."
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Apache License 2.0"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 #, fuzzy
@@ -2618,6 +2628,11 @@ msgid "Asks for mail alone, without the calendar and contacts, which can be conn
 msgstr "Kéri a leveleket egyedül, naptár és kapcsolatok nélkül, amely később csatlakoztatható"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Asset attribution"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reminder_dialog.rs
 #, fuzzy
 msgid "At a date and time"
@@ -3018,6 +3033,11 @@ msgstr "Vissza a fiókbeállításokhoz"
 #, fuzzy
 msgid "Bar on the Left"
 msgstr "Sáv a bal oldalon"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Based on MailCraft; upstream and third-party copyright and licences are retained. Real Mail is independent and is not affiliated with or endorsed by the upstream project."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -4803,6 +4823,11 @@ msgstr "Másolás mappába"
 #, fuzzy
 msgid "Copy to folder"
 msgstr "Másolás mappába"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Copyright and third-party notices"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
@@ -10042,6 +10067,11 @@ msgid "Leaving out {count} messages of \"{name}\" that failed to download in {tr
 msgstr "A(z) „{name}” mappa {count} üzenete kimarad, mert {tries} futásban nem sikerült letölteni; az Átugrott üzenetek újrapróbálása újra megpróbálja őket"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Legal notices"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Let me set up my account manually"
@@ -10355,15 +10385,8 @@ msgstr "A legkevésbé fontos elöl"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Made by UCS Labs"
-msgstr "Készítette: UCS Labs"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Made by its contributors:"
-msgstr "A hozzászólók készítik:"
+msgid "MIT License"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -10559,9 +10582,8 @@ msgstr "Levelek, fiókok és bejelentkezések ezen a telefonon"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Mail, calendar, people and tasks, written from scratch in Rust."
-msgstr "Levél, naptár, emberek és feladatok, a semmiből íródott Rustban."
+msgid "Mail, calendar, people and tasks, built in Rust."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10942,6 +10964,11 @@ msgstr "MailCraft válasz nélkül megállt a kulcsaid keresése."
 #, fuzzy
 msgid "Mailbox"
 msgstr "Postafiók"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Maintained by Sebastiaan Scholtens"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -15679,6 +15706,11 @@ msgstr "Automatikus válaszolvasás a szerverről…"
 msgid "Ready to link"
 msgstr "Linkelésre kész"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Real Mail"
+msgstr ""
+
 #. name
 #: crates/ui-egui/src/credits.rs
 #, fuzzy
@@ -20352,12 +20384,6 @@ msgstr "A GNOME-fiók kapcsolata megváltozott. Távolítsa el a MailCraftból, 
 msgid "The GNOME account is unavailable."
 msgstr "A GNOME-fiók nem érhető el."
 
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."
-msgstr "Az UCS Labs név és logó a UCS Care Group Limited védjegye; lásd: TRADEMARKS.md."
-
 #. what a command says
 #: crates/mobile/src/sync_api.rs
 #, fuzzy
@@ -24300,6 +24326,11 @@ msgstr "Teljes méret"
 msgid "Tracking"
 msgstr "Nyomon követés"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Trademarks"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -24745,6 +24776,11 @@ msgstr "Frissítések"
 #, fuzzy
 msgid "Updating {account}"
 msgstr "A {account} frissítése"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Upstream MailCraft contributors:"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -33080,6 +33116,14 @@ msgstr "−Bin"
 #, fuzzy
 msgid "−Lines"
 msgstr "−Sorok"
+
+#, fuzzy
+#~ msgid "Made by its contributors:"
+#~ msgstr "A hozzászólók készítik:"
+
+#, fuzzy
+#~ msgid "Mail, calendar, people and tasks, written from scratch in Rust."
+#~ msgstr "Levél, naptár, emberek és feladatok, a semmiből íródott Rustban."
 
 #, fuzzy
 #~ msgid "Add address"

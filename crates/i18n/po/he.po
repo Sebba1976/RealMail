@@ -1068,10 +1068,15 @@ msgstr ""
 "MailCraft"
 
 #. interface, name
-#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
+#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/menubar.rs
 #, fuzzy
 msgid "About MailCraft"
 msgstr "אודות MailCraft"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "About Real Mail"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -2139,6 +2144,11 @@ msgstr "שרת דואר אחר"
 msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If MailCraft can't reach the server, the switch waits until it can."
 msgstr "כל מה שעדיין ממתין להישלח לשרת יישלח תחילה: דואר בתיבת הדואר היוצא, וכן דגלים והעברות שבוצעו בזמן עבודה במצב לא מקוון. אם MailCraft לא מצליח להגיע לשרת, המעבר ימתין עד שיתאפשר חיבור."
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Apache License 2.0"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 #, fuzzy
@@ -2618,6 +2628,11 @@ msgid "Asks for mail alone, without the calendar and contacts, which can be conn
 msgstr "מבקש גישה לדואר בלבד, ללא יומן ואנשי קשר. אפשר לחבר אותם בהמשך."
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Asset attribution"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reminder_dialog.rs
 #, fuzzy
 msgid "At a date and time"
@@ -3018,6 +3033,11 @@ msgstr "חזרה להגדרות החשבון"
 #, fuzzy
 msgid "Bar on the Left"
 msgstr "סרגל בצד שמאל"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Based on MailCraft; upstream and third-party copyright and licences are retained. Real Mail is independent and is not affiliated with or endorsed by the upstream project."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -4808,6 +4828,11 @@ msgstr "העתקה לתיקייה"
 #, fuzzy
 msgid "Copy to folder"
 msgstr "העתקה לתיקייה"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Copyright and third-party notices"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
@@ -10061,6 +10086,11 @@ msgid "Leaving out {count} messages of \"{name}\" that failed to download in {tr
 msgstr "מדלג על {count} הודעות מתוך ״{name}״ שהורדתן נכשלה ב־{tries} ניסיונות; ״ניסיון חוזר להודעות שדולגו״ ינסה להוריד אותן שוב"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Legal notices"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Let me set up my account manually"
@@ -10374,15 +10404,8 @@ msgstr "חשיבות נמוכה בראש הרשימה"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Made by UCS Labs"
-msgstr "נוצר על ידי UCS Labs"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Made by its contributors:"
-msgstr "נוצר על ידי התורמים שלו:"
+msgid "MIT License"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -10578,9 +10601,8 @@ msgstr "דואר, חשבונות ופרטי כניסה בטלפון זה"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Mail, calendar, people and tasks, written from scratch in Rust."
-msgstr "דואר, לוח שנה, אנשי קשר ומשימות, שנכתבו מאפס ב־Rust."
+msgid "Mail, calendar, people and tasks, built in Rust."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10961,6 +10983,11 @@ msgstr "החיפוש של MailCraft אחר המפתחות נעצר ללא תשו
 #, fuzzy
 msgid "Mailbox"
 msgstr "תיבת דואר"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Maintained by Sebastiaan Scholtens"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -15704,6 +15731,11 @@ msgstr "קריאת התשובות האוטומטיות מהשרת…"
 msgid "Ready to link"
 msgstr "מוכן לקישור"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Real Mail"
+msgstr ""
+
 #. name
 #: crates/ui-egui/src/credits.rs
 #, fuzzy
@@ -20386,12 +20418,6 @@ msgstr "החיבור לחשבון GNOME השתנה. יש להסיר אותו מ-
 msgid "The GNOME account is unavailable."
 msgstr "חשבון GNOME אינו זמין."
 
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."
-msgstr "השם והסמליל של UCS Labs הם סימנים מסחריים של UCS Care Group Limited; פרטים נוספים ב־TRADEMARKS.md."
-
 #. what a command says
 #: crates/mobile/src/sync_api.rs
 #, fuzzy
@@ -24336,6 +24362,11 @@ msgstr "גודל כולל"
 msgid "Tracking"
 msgstr "מעקב"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Trademarks"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -24781,6 +24812,11 @@ msgstr "עדכונים"
 #, fuzzy
 msgid "Updating {account}"
 msgstr "עדכון {account}"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Upstream MailCraft contributors:"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -33122,6 +33158,14 @@ msgstr "−בינארי"
 #, fuzzy
 msgid "−Lines"
 msgstr "−שורות"
+
+#, fuzzy
+#~ msgid "Made by its contributors:"
+#~ msgstr "נוצר על ידי התורמים שלו:"
+
+#, fuzzy
+#~ msgid "Mail, calendar, people and tasks, written from scratch in Rust."
+#~ msgstr "דואר, לוח שנה, אנשי קשר ומשימות, שנכתבו מאפס ב־Rust."
 
 #, fuzzy
 #~ msgid "Add address"

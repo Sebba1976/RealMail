@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Desktop Alerts (R7.1): the system's notifications, for the window's [`AlertHost`]. Our own
 //! code over what the program is already built with, one way per system:
@@ -314,7 +315,7 @@ mod toasts {
 
     /// What the `.msi`'s Start menu shortcut tells Windows the program is (its
     /// `System.AppUserModel.ID`, `packaging/windows/mailcraft.wxs`).
-    pub const APP_ID: &str = "MailCraft.MailCraft";
+    pub const APP_ID: &str = if mailcraft_control_key::TEST_BUILD { "RealMail.Test" } else { "MailCraft.MailCraft" };
     /// How many toasts are kept, so that a click on one is still heard.
     const KEPT: usize = 50;
 

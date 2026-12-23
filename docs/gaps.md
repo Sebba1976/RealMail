@@ -14,6 +14,12 @@ this code base.
 
 ## Real Mail fork
 
+Repository debranding is being verified in stages. The [baseline audit](debranding/audit.md)
+records upstream branding, service coupling, legal notices and compatibility identifiers.
+Application publishing remains blocked until final source/package audits, fork identities,
+signing and the applicable release checks are complete. Inherited acceptance claims below
+describe upstream testing, not tests performed on Real Mail.
+
 Real Mail's ActiveSync 14.1 implementation is a library preview (`crates/eas`, `net::eas`):
 FolderSync and read-only mail Sync with explicit page acknowledgement. Account wizard
 integration, mailbox application, sending, attachments, calendar, contacts, tasks and device

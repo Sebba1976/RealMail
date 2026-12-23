@@ -890,8 +890,13 @@ msgid ""
 msgstr ""
 
 #. interface, name
-#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
+#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/menubar.rs
 msgid "About MailCraft"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "About Real Mail"
 msgstr ""
 
 #. interface
@@ -1778,6 +1783,11 @@ msgstr ""
 msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If MailCraft can't reach the server, the switch waits until it can."
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Apache License 2.0"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 msgid "Appearance"
@@ -2176,6 +2186,11 @@ msgid "Asks for mail alone, without the calendar and contacts, which can be conn
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Asset attribution"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reminder_dialog.rs
 msgid "At a date and time"
 msgstr ""
@@ -2507,6 +2522,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/ribbon.rs
 msgid "Bar on the Left"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Based on MailCraft; upstream and third-party copyright and licences are retained. Real Mail is independent and is not affiliated with or endorsed by the upstream project."
 msgstr ""
 
 #. interface
@@ -3992,6 +4012,11 @@ msgstr ""
 #. name
 #: crates/ui-egui/src/forms.rs
 msgid "Copy to folder"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Copyright and third-party notices"
 msgstr ""
 
 #. interface
@@ -8345,6 +8370,11 @@ msgid "Leaving out {count} messages of \"{name}\" that failed to download in {tr
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Legal notices"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "Let me set up my account manually"
 msgstr ""
@@ -8606,12 +8636,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-msgid "Made by UCS Labs"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-msgid "Made by its contributors:"
+msgid "MIT License"
 msgstr ""
 
 #. interface
@@ -8776,7 +8801,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-msgid "Mail, calendar, people and tasks, written from scratch in Rust."
+msgid "Mail, calendar, people and tasks, built in Rust."
 msgstr ""
 
 #. interface
@@ -9094,6 +9119,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/nav.rs
 msgid "Mailbox"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Maintained by Sebastiaan Scholtens"
 msgstr ""
 
 #. interface
@@ -13025,6 +13055,11 @@ msgstr ""
 msgid "Ready to link"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Real Mail"
+msgstr ""
+
 #. name
 #: crates/ui-egui/src/credits.rs
 msgid "Real name"
@@ -16895,11 +16930,6 @@ msgstr ""
 msgid "The GNOME account is unavailable."
 msgstr ""
 
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-msgid "The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."
-msgstr ""
-
 #. what a command says
 #: crates/mobile/src/sync_api.rs
 msgid "The account can't be signed in now."
@@ -20173,6 +20203,11 @@ msgstr ""
 msgid "Tracking"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Trademarks"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 msgid "Translate"
@@ -20543,6 +20578,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/chrome.rs
 msgid "Updating {account}"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Upstream MailCraft contributors:"
 msgstr ""
 
 #. interface

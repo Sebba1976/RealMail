@@ -1069,10 +1069,15 @@ msgstr ""
 "バージョン情報"
 
 #. interface, name
-#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
+#: crates/ui-egui/src/backstage.rs crates/ui-egui/src/menubar.rs
 #, fuzzy
 msgid "About MailCraft"
 msgstr "MailCraft のバージョン情報"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "About Real Mail"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -2135,6 +2140,11 @@ msgstr "その他のメール サーバー"
 msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If MailCraft can't reach the server, the switch waits until it can."
 msgstr "サーバーへの送信待ちのものが先に送信されます。送信トレイのメール、およびオフライン中に行ったフラグの設定と移動です。MailCraft がサーバーに接続できない場合、接続できるまで切り替えは待機します。"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Apache License 2.0"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 #, fuzzy
@@ -2614,6 +2624,11 @@ msgid "Asks for mail alone, without the calendar and contacts, which can be conn
 msgstr "メールのみを要求します。予定表と連絡先は後から接続できます"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Asset attribution"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reminder_dialog.rs
 #, fuzzy
 msgid "At a date and time"
@@ -3013,6 +3028,11 @@ msgstr "アカウント設定に戻る"
 #, fuzzy
 msgid "Bar on the Left"
 msgstr "左側のバー"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Based on MailCraft; upstream and third-party copyright and licences are retained. Real Mail is independent and is not affiliated with or endorsed by the upstream project."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -4803,6 +4823,11 @@ msgstr "フォルダーにコピー"
 #, fuzzy
 msgid "Copy to folder"
 msgstr "フォルダーにコピー"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Copyright and third-party notices"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
@@ -10040,6 +10065,11 @@ msgid "Leaving out {count} messages of \"{name}\" that failed to download in {tr
 msgstr "「{name}」の{count} 通のメッセージが{tries} 回の実行でダウンロードに失敗したため除外しています。「スキップしたメッセージを再試行」で再度試します"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Legal notices"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Let me set up my account manually"
@@ -10353,15 +10383,8 @@ msgstr "低を上に表示"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Made by UCS Labs"
-msgstr "UCS Labs によって作成"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Made by its contributors:"
-msgstr "コントリビューターによって作成:"
+msgid "MIT License"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -10557,9 +10580,8 @@ msgstr "このスマートフォン上のメール、アカウント、サイン
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Mail, calendar, people and tasks, written from scratch in Rust."
-msgstr "メール、予定表、連絡先、タスクを Rust でゼロから開発しました。"
+msgid "Mail, calendar, people and tasks, built in Rust."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10939,6 +10961,11 @@ msgstr "MailCraft による鍵の検索が、応答のないまま停止しま�
 #, fuzzy
 msgid "Mailbox"
 msgstr "メールボックス"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Maintained by Sebastiaan Scholtens"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -15678,6 +15705,11 @@ msgstr "サーバーから自動応答を読み取っています…"
 msgid "Ready to link"
 msgstr "リンクの準備ができました"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Real Mail"
+msgstr ""
+
 #. name
 #: crates/ui-egui/src/credits.rs
 #, fuzzy
@@ -20355,12 +20387,6 @@ msgstr "GNOME アカウントの接続が変更されました。これを MailC
 msgid "The GNOME account is unavailable."
 msgstr "GNOME アカウントは使用できません。"
 
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."
-msgstr "UCS Labs の名称とロゴは UCS Care Group Limited の商標です。TRADEMARKS.md を参照してください。"
-
 #. what a command says
 #: crates/mobile/src/sync_api.rs
 #, fuzzy
@@ -24284,6 +24310,11 @@ msgstr "合計サイズ"
 msgid "Tracking"
 msgstr "追跡"
 
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Trademarks"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -24723,6 +24754,11 @@ msgstr "更新"
 #, fuzzy
 msgid "Updating {account}"
 msgstr "{account}を更新しています"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Upstream MailCraft contributors:"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -32905,6 +32941,14 @@ msgstr "−バイナリ"
 #, fuzzy
 msgid "−Lines"
 msgstr "−行"
+
+#, fuzzy
+#~ msgid "Made by its contributors:"
+#~ msgstr "コントリビューターによって作成:"
+
+#, fuzzy
+#~ msgid "Mail, calendar, people and tasks, written from scratch in Rust."
+#~ msgstr "メール、予定表、連絡先、タスクを Rust でゼロから開発しました。"
 
 #, fuzzy
 #~ msgid "Add address"

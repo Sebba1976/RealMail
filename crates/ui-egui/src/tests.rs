@@ -432,6 +432,7 @@ fn everything_lays_out_without_panicking() {
         "about",
         "contributors",
         "testers",
+        "legal",
         "discardDraft",
         "event",
         "meeting",
@@ -475,12 +476,12 @@ fn everything_lays_out_without_panicking() {
     }
 }
 
-/// About credits the contributors, with a link to them: in the Help tab's window and on the File
-/// page. Nobody is named above the rest.
+/// Legal notices and the File page retain the original source contributor link with an explicit
+/// upstream label, rather than presenting the inherited team as the fork's publisher.
 #[test]
 fn about_credits_the_contributors() {
     use egui_kittest::kittest::Queryable as _;
-    for (id, params) in [("ui.dialog", json!({"name": "about"})), ("ui.backstage", json!({"value": true, "page": "about"}))] {
+    for (id, params) in [("ui.dialog", json!({"name": "about", "tab": "legal"})), ("ui.backstage", json!({"value": true, "page": "about"}))] {
         let mut a = app();
         a.execute(id, params).unwrap();
         let mut harness = egui_kittest::Harness::builder()
@@ -496,9 +497,28 @@ fn about_credits_the_contributors() {
                 a,
             );
         harness.run_steps(4);
-        assert!(harness.query_by_label_contains("Made by its contributors").is_some(), "{id}");
+        assert!(harness.query_by_label_contains("Upstream MailCraft contributors:").is_some(), "{id}");
         assert!(harness.query_by_label_contains("github.com/UCSLabs/mailcraft/graphs/contributors").is_some(), "{id}");
         assert!(harness.query_by_label_contains("Initial contributor").is_none(), "{id}");
+    }
+}
+
+#[test]
+fn about_separates_current_maintainer_from_offline_legal_notices() {
+    use egui_kittest::kittest::Queryable as _;
+    let mut a = app();
+    a.execute("ui.dialog", json!({"name": "about"})).unwrap();
+    let mut harness = window(a);
+    assert!(harness.query_by_label_contains("Maintained by Sebastiaan Scholtens").is_some());
+    assert!(harness.query_by_label_contains("Legal notices").is_some());
+    assert!(harness.query_by_label_contains("Made by UCS Labs").is_none());
+    for params in [json!({"name": "legal"}), json!({"name": "about", "tab": "legal"})] {
+        harness.state_mut().execute("ui.dialog", params.clone()).unwrap();
+        harness.run_steps(3);
+        assert_eq!(harness.state().dialog.as_ref().map(|d| d.name()), Some("legal"));
+        for label in ["Based on MailCraft;", "Copyright and third-party notices", "MIT License", "Apache License 2.0", "Asset attribution"] {
+            assert!(harness.query_by_label_contains(label).is_some(), "{params}: {label}");
+        }
     }
 }
 

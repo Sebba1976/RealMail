@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Attachments the owner opened (#126): written into a folder of MailCraft's own, then opened
 //! with the system's program for their kind.
@@ -56,7 +57,8 @@ pub fn base() -> Option<PathBuf> {
             .filter(|p| p.is_absolute())
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))
     }?;
-    cache.is_absolute().then(|| cache.join("MailCraft").join("Attachments"))
+    // Preview cleanup must never prune attachments belonging to the legacy application.
+    cache.is_absolute().then(|| cache.join(mailcraft_control_key::PROFILE_NAME).join("Attachments"))
 }
 
 /// What the owner is told when the attachment `name` couldn't be opened, by why

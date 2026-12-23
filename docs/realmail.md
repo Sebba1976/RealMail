@@ -62,11 +62,17 @@ they do not each register an app.
 
 Each push to `main` runs the full CI workflow, including workflow security analysis and packaging
 lint. After all
-its checks pass, CI calls Real Mail's source-release workflow to publish one development
+its checks pass and the repository variable `REALMAIL_DEBRANDING_VERIFIED` is `true`, CI calls Real Mail's source-release workflow to publish one development
 prerelease tied to that exact commit, with a distinct tag
 `realmail-step-<12-character commit>`. Re-running it does not duplicate a release. These source
 snapshots contain no installer binaries. CI failures block publication. The workflow runs no
 repository code with its write token and holds no signing material.
+
+Publication is currently held for the staged [debranding cleanup](debranding/audit.md).
+The readiness variable defaults to disabled. It must remain disabled until final source and
+artifact audits and all applicable release checks pass; a passing intermediate cleanup stage
+does not establish that the whole application is ready to distribute. The older local test
+package predates this audit and is not a release candidate.
 
 The inherited installer release workflow allows `Sebba1976` to start a release, remains separately
 protected, and requires Real Mail's own signing configuration and protected `release` environment
@@ -80,3 +86,9 @@ and Microsoft/Google client registrations are not built into this fork.
 | Date | Change | Description |
 |---|---|---|
 | 2026-12-20 | minor | RM1/RM2: fork identity, service isolation, source release automation and ActiveSync library preview |
+
+## Windows test preview
+
+The owner-authorised portable prerelease is an unsigned development build. Build with `REALMAIL_TEST_BUILD=1` to isolate settings and OS credentials under `RealMail-Test`; legacy profiles and credential stores are not imported. This build uses separate test window and notification identifiers. Permanent packaging identities and migration remain deferred. Existing mailbox file formats remain compatible; use copies for testing.
+
+The account wizard does not yet expose ActiveSync: the initial protocol and transport library is available for synthetic tests only. Remaining MailCraft presentation and the inherited application icon are pending cleanup. Required upstream and third-party notices are retained. The preview is not a signed production installer and cannot be installed through automatic updates.

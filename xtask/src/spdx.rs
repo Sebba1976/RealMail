@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! `cargo xtask spdx [--fix]`: every Rust and Kotlin (`.kt`, `.kts`) source file starts with its copyright and licence
 //! (REUSE-style SPDX lines), so a file copied out of the repository still says whose it is and
@@ -9,20 +10,37 @@ use std::process::Command;
 
 pub const HEADER: &str = "// SPDX-FileCopyrightText: MailCraft contributors\n// SPDX-License-Identifier: MIT OR Apache-2.0\n";
 
-/// Whether `text` starts with the lines of [`HEADER`], whatever its line endings (a Windows
-/// checkout has CRLF).
+const UPSTREAM_COPYRIGHT: &str = "// SPDX-FileCopyrightText: MailCraft contributors";
+const FORK_COPYRIGHT: &str = "// SPDX-FileCopyrightText: 2026 Sebastiaan Scholtens";
+const LICENCE: &str = "// SPDX-License-Identifier: MIT OR Apache-2.0";
+
+/// Accept the original notice, the fork author's notice on original fork work, or both.
+/// Copyright holders must be recognised and the licence stays unchanged, including on Windows.
 fn has_header(text: &str) -> bool {
     let mut lines = text.lines();
-    HEADER.lines().all(|want| lines.next() == Some(want))
+    let first = lines.next();
+    if !matches!(first, Some(UPSTREAM_COPYRIGHT | FORK_COPYRIGHT)) {
+        return false;
+    }
+    match lines.next() {
+        Some(LICENCE) => true,
+        Some(second @ (UPSTREAM_COPYRIGHT | FORK_COPYRIGHT)) if Some(second) != first => lines.next() == Some(LICENCE),
+        _ => false,
+    }
 }
 
-/// The source files (Rust and Kotlin) among `files` whose text doesn't start with [`HEADER`].
+/// The source files (Rust and Kotlin) whose leading copyright or licence needs attention.
 pub fn missing(files: &[String], read: impl Fn(&str) -> Option<String>) -> Vec<&str> {
     files.iter().filter(|f| is_source(f)).filter(|f| read(f).is_some_and(|text| !has_header(&text))).map(String::as_str).collect()
 }
 
 fn is_source(file: &str) -> bool {
     [".rs", ".kt", ".kts"].iter().any(|ext| file.ends_with(ext))
+}
+
+/// Refuse to prepend an ownership claim over any existing SPDX notice that needs review.
+fn may_add_default_header(text: &str) -> bool {
+    !text.contains("SPDX-FileCopyrightText:") && !text.contains("SPDX-License-Identifier:")
 }
 
 pub fn run(root: &Path, fix: bool) -> Result<(), String> {
@@ -41,6 +59,14 @@ pub fn run(root: &Path, fix: bool) -> Result<(), String> {
     if !fix {
         return Err(format!("{} source file(s) lack the SPDX lines (run `cargo xtask spdx --fix`):\n  {}", miss.len(), miss.join("\n  ")));
     }
+    // An unfamiliar existing notice needs human review. Never hide it behind a new upstream
+    // claim or make an incompatible licence appear to pass by prepending our default header.
+    for f in &miss {
+        let text = std::fs::read_to_string(root.join(f)).map_err(|e| format!("{f}: {e}"))?;
+        if !may_add_default_header(&text) {
+            return Err(format!("{f}: existing SPDX notice needs review; --fix preserves it unchanged"));
+        }
+    }
     for f in &miss {
         let path = root.join(f);
         let text = std::fs::read_to_string(&path).map_err(|e| format!("{f}: {e}"))?;
@@ -51,29 +77,5 @@ pub fn run(root: &Path, fix: bool) -> Result<(), String> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn finds_rust_files_without_the_lines() {
-        let files = vec!["a.rs".to_string(), "b.rs".into(), "c.md".into(), "gone.rs".into(), "crlf.rs".into()];
-        let read = |f: &str| match f {
-            "a.rs" => Some(format!("{HEADER}fn a() {{}}\n")),
-            "b.rs" => Some("//! b\n".into()),
-            "crlf.rs" => Some(HEADER.replace('\n', "\r\n")),
-            "c.md" => Some("# c\n".into()),
-            _ => None,
-        };
-        assert_eq!(missing(&files, read), vec!["b.rs"]);
-    }
-
-    #[test]
-    fn finds_kotlin_files_without_the_lines() {
-        let files = vec!["A.kt".to_string(), "B.kt".into(), "build.gradle.kts".into()];
-        let read = |f: &str| match f {
-            "A.kt" => Some(format!("{HEADER}package x\n")),
-            _ => Some("package x\n".into()),
-        };
-        assert_eq!(missing(&files, read), vec!["B.kt", "build.gradle.kts"]);
-    }
-}
+#[path = "spdx_tests.rs"]
+mod tests;
